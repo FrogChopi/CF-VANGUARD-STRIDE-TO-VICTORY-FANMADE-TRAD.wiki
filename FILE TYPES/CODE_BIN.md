@@ -1,5 +1,3 @@
-# CODE.BIN
-
 ## INTRO
 
 `code.bin` contain the core code of the game

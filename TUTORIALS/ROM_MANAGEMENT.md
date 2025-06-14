@@ -1,5 +1,3 @@
-# ROM_MANAGEMENT
-
 ## REQUIREMENTS
 
 - You need a `.cia` or decrypted version of `.3ds`

@@ -1,5 +1,3 @@
-# RTZ
-
 ## INTRO
 
 RTZ file are file used to make individual instance i mean they are gzip compressed

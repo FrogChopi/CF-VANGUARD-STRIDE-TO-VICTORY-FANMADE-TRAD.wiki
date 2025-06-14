@@ -1,7 +1,3 @@
-# Welcome to the CF-VANGUARD-STRIDE-TO-VICTORY-FANMADE-TRAD wiki!
-
-# NOTES
-
 Here some global tips :
 - the `<|読|よ|>み<|込|こ|>` are `<|kanji|kana|>` that use for print kana around kanji for context<br />
   there not essential, for trad i think it's better to use only the kanji part
