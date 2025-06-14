@@ -1,14 +1,5 @@
 # Welcome to the CF-VANGUARD-STRIDE-TO-VICTORY-FANMADE-TRAD wiki!
 
-## SUMMARY
-
-### FILE TYPES
-- [RTZ]()
-- [CODE_BIN]()
-
-### TUTORIALS
-- [ROM_MANGEMENT]()
-
 # NOTES
 
 Here some global tips :
