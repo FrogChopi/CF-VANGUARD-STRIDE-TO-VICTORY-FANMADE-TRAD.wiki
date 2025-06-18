@@ -71,3 +71,71 @@ Zone to traduce
 <card_data>
 0xA5046
 ```
+
+CARD REF EXAMPLE :
+```css
+========================= code.bin
+【得た能力】
+@0E@05   @27     :[あなたの手札から１枚選び、捨てる,あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを@11し、そのターン中、
+パワー+5000。 (コストを払わなくても、この能力は使えなくなる)
+
+@23    (お互いのヴァンガードがグレード３以上で解放!)-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏ののカードを@02 に@23    する。
+
+@0D@05   :[@15 ②,あなたのＧゾーンから裏の「覇天皇竜 ドラゴニック・オーバーロード “The Ace”」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、そのターン中、このユニットのドライブ-1し、『@0E@1C   @27     :[あなたの手札から１枚選び、捨てる,あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを@11し、そのターン中、@07+5000。 (コストを払わなくても、この能力は使えなくなる)』を得る。
+
+========================== jap text
+
+【超越】（お互いのヴァンガードがグレード３以上で解放！）-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏のこのカードを (V)に【超越】する。
+
+【起】【(V)】：[【カウンターブラスト】(2)，あなたのＧゾーンから裏の「覇天皇竜 ドラゴニック・オーバーロード “The Ace”」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、そのターン中、このユニットのドライブ－１し、
+
+『【自】【(V)】【ターン1回】：[あなたの手札から１枚選び、捨てる，あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを【スタンド】し、そのターン中、パワー＋5000。（コストを払わなくても、この能力は使えなくなる）』を得る。
+
+============================ eng text
+
+[Stride](Released when both players' vanguards are grade 3 or greater!)-Stride Step-[Choose one or more cards with the sum of their grades being 3 or greater from your hand, and discard them] [Stride] this card on your (VC) from face down.
+
+[ACT](VC):[Counter-Blast 2 & Choose a face down card named \"Supreme Heavenly Emperor Dragon, Dragonic Overlord \"the Ace\"\" from your G zone, and turn it face up] If the number of face up cards in your G zone is two or more, until end of turn, this unit gets drive -1, and \"
+
+[AUTO](VC)[1/turn]:[Choose a card from your hand, discard it, choose a card with \"Overlord\" in its card name from your hand, and discard it] At the end of the battle that this unit attacked a vanguard, you may pay the cost. If you do, [Stand] this unit, and it gets [Power] +5000 until end of turn. (Even if you do not pay the cost, this ability cannot be used for the rest of that turn.)\".
+```
+```css
+
+=========================
+
+【自】【(R)】【Gブレイク】(1)（あなたの (V)かＧゾーンに表のＧユニットが１枚以上で有効）：[【カウンターブラスト】(1)]このユニットがヴァンガードにアタックした時、このユニットが【ブースト】されているなら、コストを払ってよい。払ったら、相手のリアガードを１枚選び、【レスト】し、次の相手のターンの終了時まで、
+
+『【自】【(R)】：あなたのターンの終了時、このユニットが【レスト】しているなら、相手は１枚引いてよい。』を与え、そのターン中、そのユニットは【インターセプト】できず、そのユニットは、次の相手のスタンドフェイズ中、【スタンド】できない。
+
+=========================
+
+@0E@03   @25   (あなたの@02 かＧゾーンに表のＧユニットが１枚以上で有効):[@15 ①]このユニットがヴァンガードにアタックした時、このユニットが@0C(ブースト)されているなら、コストを払ってよい。払ったら、相手のリアガードを１枚選び、@10し、次の相手のターンの終了時まで、
+
+『@0E@1A   :あなたのターンの終了時、このユニットが@10しているなら、相手は１枚引いてよい。』を与え、そのターン中、そのユニットは@0B(インターセプト)できず、そのユニットは、次の相手のスタンドフェイズ中、@11できない。
+
+==========================
+
+[AUTO](RC)[Generation Break 1](This ability is active if you have one or more face up G units in total on your (VC) or G zone):[Counter-Blast 1] When this unit attacks a vanguard, if this unit is boosted ([Boost]), you may pay the cost. If you do, choose one of your opponent's rear-guards, [Rest] it, until end of your opponent's next turn, it gets \"
+
+[AUTO](RC):At the end of your turn, if this unit is at [Rest], your opponent may draw a card.\", until end of turn, that unit cannot intercept ([Intercept]), and that unit cannot [Stand] during your opponent's next stand phase.
+```
+```css
+======================
+【超越】（お互いのヴァンガードがグレード３以上で解放！）-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏のこのカードを(V)に【超越】する。
+
+【起】【(V)】【ターン1回】：[あなたのＧゾーンから裏の「聖樹竜 ジングルフラワー・ドラゴン」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、あなたのユニットを１枚選び、そのターン中、
+
+『【永】【(V)/(R)】：あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべてのパワー＋2000。』を与える。
+======================
+@0D@05   @27     :[あなたのＧゾーンから裏の「聖樹竜 ジングルフラワー・ドラゴン」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、あなたのユニットを１枚選び、そのターン中、『@0F@1D       :あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべての@07+2000。』を与える。
+
+【与えられた能力】
+@0F@06       :あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべてのパワー+2000。
+
+======================
+[Stride](Released when both players' vanguards are grade 3 or greater!)-Stride Step-[Choose one or more cards with the sum of their grades being 3 or greater from your hand, and discard them] [Stride] this card on your (VC) from face down.
+
+[ACT](VC)[1/turn]:[Choose a face down card named \"Sacred Tree Dragon, Jingle Flower Dragon\" from your G zone, and turn it face up] If the number of face up cards in your G zone is two or more, choose one of your units, until end of turn, it gets \"
+
+[CONT](VC/RC):During your turn, all of your units get [Power] +2000 for each of your units with the same card name as this unit.\".
+```
