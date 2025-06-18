@@ -139,3 +139,43 @@ CARD REF EXAMPLE :
 
 [CONT](VC/RC):During your turn, all of your units get [Power] +2000 for each of your units with the same card name as this unit.\".
 ```
+```css
+=====================================
+
+@0E@12  (あなたのダメージが４枚以上で有効):《ノヴァグラップラー》がこのユニットにライドした時、あなたのヴァンガードを１枚選び、そのターン中、@07+10000し、『@0E@1C   :[@15 ①]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、あなたの《ノヴァグラップラー》のリアガードをすべて@11する。』を与える。
+
+======================================
+
+【自】【リミットブレイク】(4)（あなたのダメージが４枚以上で有効）：《ノヴァグラップラー》がこのユニットにライドした時、あなたのヴァンガードを１枚選び、そのターン中、パワー＋10000し、
+
+『【自】【(V)】：このユニットがヴァンガードにアタックした時、あなたの前列の《ノヴァグラップラー》のリアガードをすべて【スタンド】する。』を与える。
+
+【自】【(V)】：このユニットが《ノヴァグラップラー》に【ブースト】された時、そのバトル中、このユニットのパワー＋2000。【永】【(V)/(R)】：盟主（共通するクランがないあなたのユニットがいるとアタックできない）
+
+=======================================
+
+[AUTO][Limit-Break 4](This ability is active if you have four or more damage):When a &ltNova Grappler> rides this unit, choose your vanguard, and until end of turn, that unit gets [Power] +10000 and \"
+
+[AUTO](VC):When this unit attacks a vanguard, [Stand] all of your &ltNova Grappler> rear-guards in the front row.\".
+
+[AUTO](VC):When this unit is boosted ([Boost]) by a &ltNova Grappler>, this unit gets [Power] +2000 until end of that battle.
+
+[CONT](VC/RC):Lord (If you have a unit without a same clan as this unit, this unit cannot attack)
+```
+```css
+=====================================
+
+【自】【(V)】【リミットブレイク】(4)（あなたのダメージが４枚以上で有効）：[【ソウルブラスト】(3)]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、２枚引き、あなたの手札から１枚選び、ソウルに置き、そのバトル中、このユニットのパワー＋5000。
+
+【永】【(V)】：あなたのソウルに「黄昏の狩人 アルテミス」があるなら、このユニットのパワー＋1000。
+
+======================================
+
+@0E@05   @12  (あなたのダメージが４枚以上で有効):[@14 ③]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、２枚引き、あなたの手札から１枚選び、ソウルに置き、そのバトル中、このユニットの@07+5000。
+
+======================================
+
+[AUTO](VC)[Limit-Break 4](This ability is active if you have four or more damage):[Soul-Blast 3] When this unit attacks a vanguard, you may pay the cost. If you do, draw two cards, choose a card from your hand, put it into your soul, and this unit gets [Power] +5000 until end of that battle.
+
+[CONT](VC):If you have a card named \"Twilight Hunter, Artemis\" in your soul, this unit gets [Power] +1000.
+```
