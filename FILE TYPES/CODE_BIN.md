@@ -20,7 +20,7 @@ Code bss size:          0x001E16FC
 Code stack size:        0x00010000
 ```
 
-`0x007D22D4 + 0x0034BF6C + 0x001BBF78 + 0x001E16FC = 0xEBB8B4 => 15448244 octets` but the size extracted of `code.bin` is 13479936 octets
+`0x007D22D4 + 0x0034BF6C + 0x001BBF78 = 0xCDA1B8 => 13476280 octets` but the size extracted of `code.bin` is 13479936 octets
 Actually the trad is ok but, that was better if we can edit the segments sizes
 
 ## TOOLS
