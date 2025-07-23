@@ -1,181 +1,137 @@
 ## INTRO
 
-`code.bin` contain the core code of the game
-
-The principal problem here is the size indicate in the header is wrong :
+The `code.bin` is the part of ExeFs was contain the executable code of the game distribued in sections ( with specific permission ) :
 ```css
-Name:                   vanguard
-Flags:                  01 [compressed]
-Remaster version:       0000
-Code text address:      0x00100000
-Code text size:         0x007D22D4
-Code text max pages:    0x000007D3 (0x007D3000)
-Code ro address:        0x008D3000
-Code ro size:           0x0034BF6C
-Code ro max pages:      0x0000034C (0x0034C000)
-Code data address:      0x00C1F000
-Code data size:         0x001BBF78
-Code data max pages:    0x000001BC (0x001BC000)
-Code bss size:          0x001E16FC
-Code stack size:        0x00010000
+.text ( r-x )
+.rodata ( r-x )
+.data ( rw- )
+.bss ( rw- ) 
 ```
 
-`0x007D22D4 + 0x0034BF6C + 0x001BBF78 = 0xCDA1B8 => 13476280 octets` but the size extracted of `code.bin` is 13479936 octets
-Actually the trad is ok but, that was better if we can edit the segments sizes
+Note : 
+- the .bss isn't physically present in the `code.bin`, the section as dynamically allowed after the .data at start of the game ( the size is defined in the [exheader](https://www.3dbrew.org/wiki/NCCH/Extended_Header) )
+- the `code.bin` is charged in memory at `0x100000` that cause, if you have a pointer that target `0x949720`, it target the physical adress `0x849720` in the file, in all script you need to indicate the virtual address ( the adress in memory ) 
 
-## TOOLS
-- `kynex7510` [plugin for IDA](https://github.com/kynex7510/3ds_ida)
-- `IDA_export_pointers.py` => export pointer with value in the data range
-- `IDA_export_section_sizes.py` => export sections sizes
-- `code_bin_trad_no_extend.py` traduce `code.bin` into `code_patched.bin`
+## HOW TO PATCH IT
 
+Here i've try some method but the better seen to be the following :
 
-## ABOUT THE STRUCTURE
+### 1 - EXTRACT THE CODE.BIN
 
-Global structure
+See the [ROM_MANAGEMENT SECTION](https://github.com/FrogChopi/CF-VANGUARD-STRIDE-TO-VICTORY-FANMADE-TRAD/wiki/ROM_MANAGEMENT)
+Keep the romfs.bin you need it
 
-```css
-000000 => UTF-8
-849720 => Start UTF-16
-849730 => Debut de la zone a traduire ( text )
-A5046E => Fin de la zone a traduire
-A51D70 => End UTF-16
-CD2324 => UTF-8
-CDB073 => End File
-```
+### 2 - ANALYZE THE CODE
 
-Zone to traduce
+#### 2.1 - DETECT THE ZONE TO TRAD
+
+Now you need to detect if static strings are present in the code and trad them, actually we have check 2 games ( CF VANGUARD STV / BUDDYFIGHT )
+and we have found the same architecture ( here from CF VANGUARD STV ) :
 
 ```css
-0x 849720
-<error_message>
-0x84AF30
-<menu/info_message>
-0x84CAD0
-<card_names>
-0x84D6F0
-<effect_text>
-0x85BA10
-<flavor_text + artist + booster>
-    @42 => booster
-    @43 => second artist
-    @44 => colorist
-    @40 => flavor text
-    @41 => artist
-    - after artist if \x0000 separator that a card name list while no @
-0x93A6A0 => 寿
-<text about characters ?>
-0x943EE0
-<dialogues> and other strings
-0x953C40
-<card_data>
-0xA5046
+physical_adress => desc
+-----------------------
+0x0             => .text
+0x007D22D4      => padding
+0x008D3000      => .rodata
+0x00849720      => Start UTF-16 ( zone to trad )
+0x00A5046E      => End UTF-16
+0x00B1EF6C      => padding
+0x00B1F000      => .data
 ```
 
-CARD REF EXAMPLE :
+How to detect the start of `UTF-16` section ?
+FuRyu game seen to have `UTF-16` number at start of the section, try to search individually :
+`0000FF11`,`0000FF12`,`0000FF13`,`0000FF14`,`0000FF15`,`0000FF16`,`0000FF17`,`0000FF18`,`0000FF19`
+
+if you find at least 2/3 pattern align, you got it
+
+for the end you can search pattern like :
+`5000720069006E0074007D00`, `49006E00540065006C007500670075007D00`, `49006E004800650062007200650077007D00`
+or any pattern seen like :
+`InCJKCompatibility}`,`InHebrew}`,`InTelugu}`
+
+#### 2.2 - GET THE POINTER LIST
+
+Now we need to get all pointer that target the strings in this zone, to do it's better to use a decompiler like `IDA Pro`
+the script we provide work with it, you can also use the [`kynex7510` plugin for IDA](https://github.com/kynex7510/3ds_ida) to auto set you `code.bin` sections from exheader
+
+After IDA analyze the code you can use `scripts/export_from_ida.py` ( replace START/END by vitual address of `UTF-16` section )
+The script export all theorical pointer that target between the START and END
+
+### 3 - VALIDATE YOUR DATA
+#### 3.1 - EXTRACT YOUR STRINGS
+
+Now you've a pointer list, it's nice !
+You can launch the `scripts/extract_from_pointer.py` :
 ```css
-========================= code.bin
-【得た能力】
-@0E@05   @27     :[あなたの手札から１枚選び、捨てる,あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを@11し、そのターン中、
-パワー+5000。 (コストを払わなくても、この能力は使えなくなる)
+BASE_ADDR         => if your on 3ds don't change it
+PATCH_START       => the start of the zone to trad
+PATCH_END         => the end of the zone to trad
 
-@23    (お互いのヴァンガードがグレード３以上で解放!)-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏ののカードを@02 に@23    する。
+SEP_BYTES         => the separator between 1 strings
 
-@0D@05   :[@15 ②,あなたのＧゾーンから裏の「覇天皇竜 ドラゴニック・オーバーロード “The Ace”」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、そのターン中、このユニットのドライブ-1し、『@0E@1C   @27     :[あなたの手札から１枚選び、捨てる,あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを@11し、そのターン中、@07+5000。 (コストを払わなくても、この能力は使えなくなる)』を得る。
-
-========================== jap text
-
-【超越】（お互いのヴァンガードがグレード３以上で解放！）-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏のこのカードを (V)に【超越】する。
-
-【起】【(V)】：[【カウンターブラスト】(2)，あなたのＧゾーンから裏の「覇天皇竜 ドラゴニック・オーバーロード “The Ace”」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、そのターン中、このユニットのドライブ－１し、
-
-『【自】【(V)】【ターン1回】：[あなたの手札から１枚選び、捨てる，あなたの手札からカード名に「オーバーロード」を含むカードを１枚選び、捨てる]このユニットがヴァンガードにアタックしたバトルの終了時、コストを払ってよい。払ったら、このユニットを【スタンド】し、そのターン中、パワー＋5000。（コストを払わなくても、この能力は使えなくなる）』を得る。
-
-============================ eng text
-
-[Stride](Released when both players' vanguards are grade 3 or greater!)-Stride Step-[Choose one or more cards with the sum of their grades being 3 or greater from your hand, and discard them] [Stride] this card on your (VC) from face down.
-
-[ACT](VC):[Counter-Blast 2 & Choose a face down card named \"Supreme Heavenly Emperor Dragon, Dragonic Overlord \"the Ace\"\" from your G zone, and turn it face up] If the number of face up cards in your G zone is two or more, until end of turn, this unit gets drive -1, and \"
-
-[AUTO](VC)[1/turn]:[Choose a card from your hand, discard it, choose a card with \"Overlord\" in its card name from your hand, and discard it] At the end of the battle that this unit attacked a vanguard, you may pay the cost. If you do, [Stand] this unit, and it gets [Power] +5000 until end of turn. (Even if you do not pay the cost, this ability cannot be used for the rest of that turn.)\".
+BIN_PATH          => atm use `code.bin`
+CSV_INPUT         => your pointers list :)
+OUTPUT_CSV        => "extracted_strings.csv"
 ```
-```css
+This script export all string in the range based on exported pointers and defined range
 
-=========================
-
-【自】【(R)】【Gブレイク】(1)（あなたの (V)かＧゾーンに表のＧユニットが１枚以上で有効）：[【カウンターブラスト】(1)]このユニットがヴァンガードにアタックした時、このユニットが【ブースト】されているなら、コストを払ってよい。払ったら、相手のリアガードを１枚選び、【レスト】し、次の相手のターンの終了時まで、
-
-『【自】【(R)】：あなたのターンの終了時、このユニットが【レスト】しているなら、相手は１枚引いてよい。』を与え、そのターン中、そのユニットは【インターセプト】できず、そのユニットは、次の相手のスタンドフェイズ中、【スタンド】できない。
-
-=========================
-
-@0E@03   @25   (あなたの@02 かＧゾーンに表のＧユニットが１枚以上で有効):[@15 ①]このユニットがヴァンガードにアタックした時、このユニットが@0C(ブースト)されているなら、コストを払ってよい。払ったら、相手のリアガードを１枚選び、@10し、次の相手のターンの終了時まで、
-
-『@0E@1A   :あなたのターンの終了時、このユニットが@10しているなら、相手は１枚引いてよい。』を与え、そのターン中、そのユニットは@0B(インターセプト)できず、そのユニットは、次の相手のスタンドフェイズ中、@11できない。
-
-==========================
-
-[AUTO](RC)[Generation Break 1](This ability is active if you have one or more face up G units in total on your (VC) or G zone):[Counter-Blast 1] When this unit attacks a vanguard, if this unit is boosted ([Boost]), you may pay the cost. If you do, choose one of your opponent's rear-guards, [Rest] it, until end of your opponent's next turn, it gets \"
-
-[AUTO](RC):At the end of your turn, if this unit is at [Rest], your opponent may draw a card.\", until end of turn, that unit cannot intercept ([Intercept]), and that unit cannot [Stand] during your opponent's next stand phase.
+Ok see the output file, if you've do well you have something like that :
+```csv
+pointer_offsets;pointer_value;separators;extract
+0x8D3E40;0x00949720;00 00;１
+0x8D3E44;0x00949724;00 00;２
+0x8D3E48;0x00949728;00 00;３
+0x8D3E54;0x0094972C;00 00;６
+0x2150B4;0x00949730;00 00 FF FF;<|読|よ|>み<|込|こ|>みに<|失敗|しっぱい|>しました
+0xC291A0;0x00949774;00 00 00 00;タイトル<|画面|がめん|>に<|戻|もど|>りますが†よろしいですか？
+0xC291A4;0x009497C0;00 00 00 00;<|現在|げんざい|>の<|進行状況|しんこうじょうきょう|>を†セーブしますがよろしいですか？
+0xC29190;0x00949824;00 00 00 00;ゲームの<|環境設定|かんきょうせってい|>を<|行|　おこな|>います
+0xC29184;0x00949870;00 00;すれちがい<|通信|つうしん|>の<|設定|せってい|>を<|行|おこな|>います
+0xC2917C;0x009498C4;00 00 00 00;<|通信|つうしん|>など<|色々|いろいろ|>なファイトを<|行|おこな|>います
+0xC29198;0x0094991C;00 00;カードやレシピを<|購入|こうにゅう|>します
+0xC29180;0x0094994C;00 00 00 00;<|入手|にゅうしゅ|>したパスワードを<|入力|にゅうりょく|>します
+0xC2918C;0x00949998;00 00;ファイトの<|遊|あそ|>び<|方|かた|>を<|確認|かくにん|>します
+0xC29188;0x009499E4;00 00 00 00;<|集|あつ|>めたカードを<|確認|かくにん|>します
+0xC29178;0x00949A20;00 00 00 00;デッキの<|作成|さくせい|>や<|編集|へんしゅう|>をします
 ```
-```css
-======================
-【超越】（お互いのヴァンガードがグレード３以上で解放！）-ストライドステップ-[あなたの手札からグレードの合計が３以上になるように１枚以上選び、捨てる]裏のこのカードを(V)に【超越】する。
 
-【起】【(V)】【ターン1回】：[あなたのＧゾーンから裏の「聖樹竜 ジングルフラワー・ドラゴン」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、あなたのユニットを１枚選び、そのターン中、
+#### 3.2 - PREPARE YOUR CODE.BIN
 
-『【永】【(V)/(R)】：あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべてのパワー＋2000。』を与える。
-======================
-@0D@05   @27     :[あなたのＧゾーンから裏の「聖樹竜 ジングルフラワー・ドラゴン」を１枚選び、表にする]あなたのＧゾーンの表のカードが２枚以上なら、あなたのユニットを１枚選び、そのターン中、『@0F@1D       :あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべての@07+2000。』を与える。
+To insert modified string in the game without have to recalculate all pointers, i've used a little trick
+I've manually writed the .bss section in the `code.bin` ( and set it at 0 in the exheader ) with this method the file sections stay constant in memory
+After, we can just add the modified string at the end of file and just redirect pointers on them
 
-【与えられた能力】
-@0F@06       :あなたのターン中、このユニットと同名のあなたのユニット１枚につき、あなたのユニットすべてのパワー+2000。
+Ok, now we have to fix the .bss in `code.bin`, to do it use `scripts/pad_data.py` :
+`python pad_data.py code.bin <.data offset> <.data size> <.bss size> full_padded.bin`
 
-======================
-[Stride](Released when both players' vanguards are grade 3 or greater!)-Stride Step-[Choose one or more cards with the sum of their grades being 3 or greater from your hand, and discard them] [Stride] this card on your (VC) from face down.
+Yeah :) now you have a padded `code.bin`
 
-[ACT](VC)[1/turn]:[Choose a face down card named \"Sacred Tree Dragon, Jingle Flower Dragon\" from your G zone, and turn it face up] If the number of face up cards in your G zone is two or more, choose one of your units, until end of turn, it gets \"
+#### 3.3 - CHECK POINTERS
 
-[CONT](VC/RC):During your turn, all of your units get [Power] +2000 for each of your units with the same card name as this unit.\".
-```
-```css
-=====================================
+Now the funiest part ( no )
+You need to confirm the extracted pointers
+The method to do it is unfortunally really crude :
 
-@0E@12  (あなたのダメージが４枚以上で有効):《ノヴァグラップラー》がこのユニットにライドした時、あなたのヴァンガードを１枚選び、そのターン中、@07+10000し、『@0E@1C   :[@15 ①]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、あなたの《ノヴァグラップラー》のリアガードをすべて@11する。』を与える。
+- 1. You need to insert a certain amount of string at the end of code ( the amount of pointers you want to check from start )
+     To do it use the `scripts/inject_from_file.py` ( replace POINTER_CSV by extracted_strings.csv )
+- 2. Patch the exheader with `scripts/patch_exheader.py` the command is `python .\patch_exheader.py .\exheader.bin .\full_padded.bin .\full_patched.bin`
+- 3. Rebuild the game `.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code full_patched.bin -exheader exheader_patched.bin -romfs romfs.bin -rsf modified\cf_vanguard.rsf`
 
-======================================
+Now launch your game ( i hightly preco to do it with Citra before test on a true console )
+Wait the main menu ( the loading as do in 2 time ) if it appear correctly congrat all loaded pointer are correct, now do it while all pointer are not OK
+If the game crash / not load at least one of your pointer is incorrect you need to find it decrease the number of loaded pointer to find it and retry
+GL & HF
 
-【自】【リミットブレイク】(4)（あなたのダメージが４枚以上で有効）：《ノヴァグラップラー》がこのユニットにライドした時、あなたのヴァンガードを１枚選び、そのターン中、パワー＋10000し、
+### 4 - PATCH YOUR DATA
 
-『【自】【(V)】：このユニットがヴァンガードにアタックした時、あなたの前列の《ノヴァグラップラー》のリアガードをすべて【スタンド】する。』を与える。
+Uhuhuh ! Congrat you've do the hard part !
+Now feel free to edit strings as you want
 
-【自】【(V)】：このユニットが《ノヴァグラップラー》に【ブースト】された時、そのバトル中、このユニットのパワー＋2000。【永】【(V)/(R)】：盟主（共通するクランがないあなたのユニットがいるとアタックできない）
+To help you i've do little script working with libretranslate api it's `scripts/trad_and_padd.py`
+You can launch libretranslate via [docker compose](https://docs.docker.com/compose/) directly install it on your WSL if your on windows ( my opinion )
+It's basically working on the same principe to `scripts/inject_from_file.py` it give you a traduced version of extracted_strings.csv
+Remplace POINTER_CSV in `scripts/inject_from_file.py` with the traduce version :)
 
-=======================================
-
-[AUTO][Limit-Break 4](This ability is active if you have four or more damage):When a &ltNova Grappler> rides this unit, choose your vanguard, and until end of turn, that unit gets [Power] +10000 and \"
-
-[AUTO](VC):When this unit attacks a vanguard, [Stand] all of your &ltNova Grappler> rear-guards in the front row.\".
-
-[AUTO](VC):When this unit is boosted ([Boost]) by a &ltNova Grappler>, this unit gets [Power] +2000 until end of that battle.
-
-[CONT](VC/RC):Lord (If you have a unit without a same clan as this unit, this unit cannot attack)
-```
-```css
-=====================================
-
-【自】【(V)】【リミットブレイク】(4)（あなたのダメージが４枚以上で有効）：[【ソウルブラスト】(3)]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、２枚引き、あなたの手札から１枚選び、ソウルに置き、そのバトル中、このユニットのパワー＋5000。
-
-【永】【(V)】：あなたのソウルに「黄昏の狩人 アルテミス」があるなら、このユニットのパワー＋1000。
-
-======================================
-
-@0E@05   @12  (あなたのダメージが４枚以上で有効):[@14 ③]このユニットがヴァンガードにアタックした時、コストを払ってよい。払ったら、２枚引き、あなたの手札から１枚選び、ソウルに置き、そのバトル中、このユニットの@07+5000。
-
-======================================
-
-[AUTO](VC)[Limit-Break 4](This ability is active if you have four or more damage):[Soul-Blast 3] When this unit attacks a vanguard, you may pay the cost. If you do, draw two cards, choose a card from your hand, put it into your soul, and this unit gets [Power] +5000 until end of that battle.
-
-[CONT](VC):If you have a card named \"Twilight Hunter, Artemis\" in your soul, this unit gets [Power] +1000.
-```
+When you've do it your ready to know the fantastic world of `.rtz` files
