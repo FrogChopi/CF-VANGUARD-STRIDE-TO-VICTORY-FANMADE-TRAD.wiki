@@ -6,6 +6,7 @@
 - [makerom](https://github.com/3DSGuy/Project_CTR/releases/tag/makerom-v0.18.4)
 
 ## EXTRACT THE GAME CONTENT
+- create folder `extract`
 - `.\ctrtool.exe --contents=extracted .\cf_vanguard_g_stv.cia`
 - `.\ctrtool.exe --romfs=extract/romfs.bin --exefs=extract/exefs.bin extracted.0000.00000000`
 - `.\ctrtool.exe --exheader extract/exheader.bin --exefsdir extract/exefs --exefs extract/exefs.bin --decompresscode cf_vanguard_g_stv.cia`
