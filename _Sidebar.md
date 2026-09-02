@@ -13,4 +13,3 @@
 - [Notes & conventions](NOTES)
 
 **[Tracking](Tracking)**
-- [.rtz progress](RTZ_LIST)
