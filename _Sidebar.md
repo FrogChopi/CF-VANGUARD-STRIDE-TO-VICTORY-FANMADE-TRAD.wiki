@@ -1,16 +1,16 @@
 **[Home](Home)**
 
-**Guides**
-- [ROM Management](Guides/ROM_MANAGEMENT)
-- [Full RE Walkthrough](Guides/WALKTHROUGH)
+**[Guides](Guides)**
+- [ROM Management](ROM_MANAGEMENT)
+- [Full RE Walkthrough](WALKTHROUGH)
 
-**Formats**
-- [code.bin](Formats/CODE_BIN)
-- [.ctpk](Formats/CTPK)
-- [.rtz](Formats/RTZ)
+**[Formats](Formats)**
+- [code.bin](CODE_BIN)
+- [.ctpk](CTPK)
+- [.rtz](RTZ)
 
-**Translation**
-- [Notes & conventions](Translation/NOTES)
+**[Translation](Translation)**
+- [Notes & conventions](NOTES)
 
-**Tracking**
-- [.rtz progress](Tracking/RTZ_LIST)
+**[Tracking](Tracking)**
+- [.rtz progress](RTZ_LIST)

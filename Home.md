@@ -6,20 +6,22 @@ This wiki documents the reverse-engineering work on the ROM (extraction, file fo
 
 ## Where to start?
 
-- **Just want to extract/rebuild the ROM?** → [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT)
-- **Want to understand the full RE pipeline (extraction, IDA, patching)** → [Guides/WALKTHROUGH](Guides/WALKTHROUGH)
-- **Translating text and looking for conventions (kana/kanji, color tags, symbols)** → [Translation/NOTES](Translation/NOTES)
-- **Want to know the translation status file by file** → [Tracking/RTZ_LIST](Tracking/RTZ_LIST)
-- **Looking to understand a specific file format (`code.bin`, `.ctpk`, `.rtz`)** → see [Formats](#formats)
+- **Just want to extract/rebuild the ROM?** → [ROM_MANAGEMENT](ROM_MANAGEMENT)
+- **Want to understand the full RE pipeline (extraction, IDA, patching)** → [WALKTHROUGH](WALKTHROUGH)
+- **Translating text and looking for conventions (kana/kanji, color tags, symbols)** → [NOTES](NOTES)
+- **Want to know the translation status file by file** → [RTZ_LIST](RTZ_LIST)
+- **Looking to understand a specific file format (`code.bin`, `.ctpk`, `.rtz`)** → [Formats](Formats)
 
 ## Wiki structure
 
-| Folder | Content |
+Note: GitHub wikis address pages by filename only — folders just organize the files in the underlying git repo, they don't appear in page URLs.
+
+| Category | Content |
 |---|---|
-| [Guides/](Guides/WALKTHROUGH) | Step-by-step procedures: ROM extraction, rebuilding, full RE pipeline with IDA |
-| [Formats/](Formats/RTZ) | Technical documentation of the game's file formats (`code.bin`, `.ctpk`, `.rtz`) |
-| [Translation/](Translation/NOTES) | Conventions and tips for translating the Japanese text (tags, symbols, machine translation tools) |
-| [Tracking/](Tracking/RTZ_LIST) | File-by-file translation progress tracking (`.rtz`) |
+| [Guides](Guides) | Step-by-step procedures: [ROM_MANAGEMENT](ROM_MANAGEMENT) (extraction, rebuilding), [WALKTHROUGH](WALKTHROUGH) (full RE pipeline with IDA) |
+| [Formats](Formats) | Technical documentation of the game's file formats: [CODE_BIN](CODE_BIN), [CTPK](CTPK), [RTZ](RTZ) |
+| [Translation](Translation) | [NOTES](NOTES): conventions and tips for translating the Japanese text (tags, symbols, machine translation tools) |
+| [Tracking](Tracking) | [RTZ_LIST](RTZ_LIST): file-by-file translation progress tracking (`.rtz`) |
 
 ## Project overview
 
@@ -39,4 +41,4 @@ The general pipeline is: **extract** the ROM → **analyze** the code (IDA) and/
 - [makerom](https://github.com/3DSGuy/Project_CTR/releases/tag/makerom-v0.18.4)
 - IDA Hex-Rays (recommended) with the [3ds_ida](https://github.com/kynex7510/3ds_ida) plugin for `code.bin` analysis
 
-See [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT) for the detailed commands.
+See [ROM_MANAGEMENT](ROM_MANAGEMENT) for the detailed commands.

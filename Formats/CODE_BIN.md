@@ -18,7 +18,7 @@ Here i've try some method but the better seen to be the following :
 
 ### 1 - EXTRACT THE CODE.BIN
 
-See the [ROM_MANAGEMENT SECTION](https://github.com/FrogChopi/CF-VANGUARD-STRIDE-TO-VICTORY-FANMADE-TRAD/wiki/Guides/ROM_MANAGEMENT)
+See the [ROM_MANAGEMENT SECTION](https://github.com/FrogChopi/CF-VANGUARD-STRIDE-TO-VICTORY-FANMADE-TRAD/wiki/ROM_MANAGEMENT)
 Keep the romfs.bin you need it
 
 ### 2 - ANALYZE THE CODE
