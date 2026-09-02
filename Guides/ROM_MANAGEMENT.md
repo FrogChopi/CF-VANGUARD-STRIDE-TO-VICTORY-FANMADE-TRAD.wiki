@@ -1,4 +1,4 @@
-> Ce guide couvre uniquement l'extraction/reconstruction de la ROM. Pour le pipeline complet de rétro-ingénierie (analyse IDA, détection des chaînes dans `code.bin`, traduction des `.rtz`), voir [Guides/WALKTHROUGH](WALKTHROUGH).
+> This guide only covers ROM extraction/rebuilding. For the full reverse-engineering pipeline (IDA analysis, detecting strings in `code.bin`, translating `.rtz` files), see [Guides/WALKTHROUGH](WALKTHROUGH).
 
 ## REQUIREMENTS
 
@@ -37,4 +37,4 @@ mkdir extract
 - `.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin`
 - `.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code test_from_ida\code_patched.bin -exheader modified\exheader.bin -romfs romfs_patched.bin -rsf modified\cf_vanguard.rsf`
 
-> Note : si tu as patché `code.bin` via le pipeline IDA (voir [WALKTHROUGH](WALKTHROUGH)), remplace `test_from_ida\code_patched.bin` par le `full_patched.bin` généré à cette étape, et `modified\exheader.bin` par `modified\exheader_patched.bin`.
+> Note: if you patched `code.bin` via the IDA pipeline (see [WALKTHROUGH](WALKTHROUGH)), replace `test_from_ida\code_patched.bin` with the `full_patched.bin` generated at that step, and `modified\exheader.bin` with `modified\exheader_patched.bin`.

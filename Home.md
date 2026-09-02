@@ -1,42 +1,42 @@
-# CF Vanguard: Stride to Victory — FR Fan Translation
+# CF Vanguard: Stride to Victory — Fan Translation
 
-Bienvenue sur le wiki du projet de traduction française (fan-trad) de **Cardfight!! Vanguard: Stride to Victory!!** (3DS, FuRyu).
+Welcome to the wiki for the Japanese-to-English fan translation project of **Cardfight!! Vanguard: Stride to Victory!!** (3DS, FuRyu).
 
-Ce wiki documente le travail de rétro-ingénierie de la ROM (extraction, formats de fichiers, patch) ainsi que le suivi de l'avancement de la traduction.
+This wiki documents the reverse-engineering work on the ROM (extraction, file formats, patching) as well as translation progress tracking.
 
-## Par où commencer ?
+## Where to start?
 
-- **Vous voulez juste extraire/reconstruire la ROM ?** → [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT)
-- **Vous voulez comprendre le pipeline complet de RE (extraction, IDA, patch)** → [Guides/WALKTHROUGH](Guides/WALKTHROUGH)
-- **Vous traduisez du texte et cherchez les conventions (kana/kanji, balises couleur, symboles)** → [Translation/NOTES](Translation/NOTES)
-- **Vous voulez savoir où en est la traduction fichier par fichier** → [Tracking/RTZ_LIST](Tracking/RTZ_LIST)
-- **Vous cherchez à comprendre un format de fichier précis (`code.bin`, `.ctpk`, `.rtz`)** → section [Formats](#formats)
+- **Just want to extract/rebuild the ROM?** → [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT)
+- **Want to understand the full RE pipeline (extraction, IDA, patching)** → [Guides/WALKTHROUGH](Guides/WALKTHROUGH)
+- **Translating text and looking for conventions (kana/kanji, color tags, symbols)** → [Translation/NOTES](Translation/NOTES)
+- **Want to know the translation status file by file** → [Tracking/RTZ_LIST](Tracking/RTZ_LIST)
+- **Looking to understand a specific file format (`code.bin`, `.ctpk`, `.rtz`)** → see [Formats](#formats)
 
-## Structure du wiki
+## Wiki structure
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| [Guides/](Guides/WALKTHROUGH) | Procédures pas-à-pas : extraction de la ROM, reconstruction, pipeline de RE complet avec IDA |
-| [Formats/](Formats/RTZ) | Documentation technique des formats de fichiers du jeu (`code.bin`, `.ctpk`, `.rtz`) |
-| [Translation/](Translation/NOTES) | Conventions et astuces pour la traduction du texte japonais (balises, symboles, outils de trad automatique) |
-| [Tracking/](Tracking/RTZ_LIST) | Suivi de l'avancement fichier par fichier (`.rtz`) |
+| [Guides/](Guides/WALKTHROUGH) | Step-by-step procedures: ROM extraction, rebuilding, full RE pipeline with IDA |
+| [Formats/](Formats/RTZ) | Technical documentation of the game's file formats (`code.bin`, `.ctpk`, `.rtz`) |
+| [Translation/](Translation/NOTES) | Conventions and tips for translating the Japanese text (tags, symbols, machine translation tools) |
+| [Tracking/](Tracking/RTZ_LIST) | File-by-file translation progress tracking (`.rtz`) |
 
-## Aperçu du projet
+## Project overview
 
-Le jeu est distribué en `.cia` et se compose de deux parties principales :
-- **ExeFs** → `code.bin` (code exécutable, peut contenir des chaînes statiques à traduire)
-- **RomFs** → assets du jeu, dont :
-  - `.ctpk` : textures/assets visuels
-  - `.rtz` : scènes (mini-exécutables contenant les dialogues/menus/textes)
+The game is distributed as a `.cia` and is made of two main parts:
+- **ExeFs** → `code.bin` (executable code, may contain static strings to translate)
+- **RomFs** → game assets, including:
+  - `.ctpk`: visual assets/textures
+  - `.rtz`: scenes (mini-executables containing dialogue/menus/text)
 
-Le pipeline général est : **extraire** la ROM → **analyser** le code (IDA) et/ou les `.rtz` → **traduire** les chaînes → **patcher** → **reconstruire** la ROM.
+The general pipeline is: **extract** the ROM → **analyze** the code (IDA) and/or the `.rtz` files → **translate** the strings → **patch** → **rebuild** the ROM.
 
-## Prérequis généraux
+## General requirements
 
-- Une image `.cia` ou `.3ds` déchiffrée du jeu (non fournie ici)
+- A `.cia` or decrypted `.3ds` image of the game (not provided here)
 - [ctrtool](https://github.com/3DSGuy/Project_CTR/releases/tag/ctrtool-v1.2.1)
 - [3dstool](https://github.com/dnasdw/3dstool)
 - [makerom](https://github.com/3DSGuy/Project_CTR/releases/tag/makerom-v0.18.4)
-- IDA Hex-Rays (recommandé) avec le plugin [3ds_ida](https://github.com/kynex7510/3ds_ida) pour l'analyse de `code.bin`
+- IDA Hex-Rays (recommended) with the [3ds_ida](https://github.com/kynex7510/3ds_ida) plugin for `code.bin` analysis
 
-Voir [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT) pour le détail des commandes.
+See [Guides/ROM_MANAGEMENT](Guides/ROM_MANAGEMENT) for the detailed commands.
