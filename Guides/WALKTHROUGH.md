@@ -56,5 +56,19 @@ python .\scripts\rtz_batch_extract.py .\RTZ.json .\modified\romfs\
 python .\scripts\rtz_batch_inject.py .\output_all.csv .\modified\romfs\
 python .\scripts\recompress_all_rtz.py .\modified\romfs\
 .\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin
-.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs modified\romfs.bin -rsf .\cf_vanguard.rsf
+.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf
 ```
+
+```bash
+python .\ctpk_batch_extract.py .\modified\romfs\
+Kuriimu2.exe
+extensions
+mkdir ctpk_extracted
+batch-extract .\modified\romfs\ ctpk_extracted
+```
+
+You need to use Kuriimu2 GUI to reinject :
+- Open `_decompress.ctpk` to update `import_image`
+- `python ctpk_batch_recompress.py`
+- `.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin`
+- `.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf`
