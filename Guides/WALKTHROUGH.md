@@ -50,3 +50,11 @@ python scripts/6_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\f
 - If your here for cfv stv your lucky the `rodata_pointers.csv` as already clean :)
 - Now you just need to trad `extracted_strings.csv` manually or using 4_trad_and_padd.py gl hf :)
 
+```bash
+python .\scripts\decompress_all_rtz.py .\modified\romfs\
+python .\scripts\rtz_batch_extract.py .\RTZ.json .\modified\romfs\
+python .\scripts\rtz_batch_inject.py .\output_all.csv .\modified\romfs\
+python .\scripts\recompress_all_rtz.py .\modified\romfs\
+.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin
+.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs modified\romfs.bin -rsf .\cf_vanguard.rsf
+```
