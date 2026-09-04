@@ -72,3 +72,16 @@ You need to use Kuriimu2 GUI to reinject :
 - `python ctpk_batch_recompress.py`
 - `.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin`
 - `.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf`
+
+
+## STANDARD REBUILD
+```bash
+python .\scripts\update_csv.py .\name_table.json .\extracted_strings.csv  .\extracted_strings_updated.csv
+python .\scripts\update_csv.py .\name_table.json .\output_all.csv  .\output_all_updated.csv
+python .\scripts\8_rtz_batch_inject.py .\output_all.csv .\modified\romfs\
+python .\scripts\9_recompress_all_rtz.py .\modified\romfs\
+python .\scripts\4_inject_from_file.py
+python scripts/5_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\full_patched.bin
+.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin
+.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf
+```
