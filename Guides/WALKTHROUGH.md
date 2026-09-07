@@ -85,7 +85,7 @@ batch-extract .\modified\romfs\ ctpk_extracted
 ```bash
 python .\scripts\update_csv.py .\name_table.json .\extracted_strings.csv  .\extracted_strings_updated.csv
 python .\scripts\update_csv.py .\name_table.json .\output_all.csv  .\output_all_updated.csv
-python .\scripts\8_rtz_batch_inject.py .\output_all.csv .\modified\romfs\
+python .\scripts\8_rtz_batch_inject.py .\output_all_updated.csv .\modified\romfs\
 python .\scripts\9_recompress_all_rtz.py .\modified\romfs\
 python .\scripts\4_inject_from_file.py
 python scripts/5_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\full_patched.bin
