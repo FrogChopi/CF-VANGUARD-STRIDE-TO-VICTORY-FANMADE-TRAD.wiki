@@ -12,6 +12,18 @@ mkdir extract
 .\ctrtool.exe --exheader extract/exheader.bin --romfsdir extract/romfs --romfs extract/romfs.bin --exefsdir extract/exefs --exefs extract/exefs.bin --decompresscode .\cf_vanguard.cia
 ```
 
+## in full 3dstool
+
+if you have just the 3ds decrypted
+
+```bash
+mkdir extract
+.\3dstool.exe -x -t cci -f '..\CardFight!! Vanguard G - Stride to Victory!! (Japan).3ds' -0 extract.cxi
+.\3dstool.exe -x -t cxi -f extract.cxi --header extract/header.bin --exh extract/exheader.bin --exefs extract/exefs.bin --romfs extract/romfs.bin
+.\3dstool.exe -xu -t exefs -f extract/exefs.bin --decompresscode --exefs-dir extract/exefs
+.\3dstool.exe -xu -t romfs -f extract/romfs.bin --romfs-dir extract/romfs
+```
+
 - `exefs` contain game executable `code.bin` + `banner.bin`
 - `romfs` contain all game files/assets '.ctpk' are visual assets, '.rtz' are scene ( mini executable )
 - **NOW BEFORE CONTINUE** do a copy of extract, you thx me later.
@@ -42,22 +54,24 @@ python scripts/2_pad_data.py extract\exefs\code.bin <.data offset> <.data size> 
 ## Now you have your file => full_padded.bin this is where the magic operate
 python scripts/3_extract_from_pointer.py
 ## Now you get a list of all string loaded by the game, the script do a pretreatment to reject pointer there didn't point to the begining of a string
-python scripts/5_inject_from_file.py
-python scripts/6_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\full_patched.bin
+python scripts/4_inject_from_file.py
+python scripts/5_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\full_patched.bin
 .\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs modified\romfs.bin -rsf .\cf_vanguard.rsf
 ```
 - Now the fun ( no ) part you need to clean the list :) for this we just compile the game with extracted string withouth modif and you remove suspect pointer while the game crash :)
-- If your here for cfv stv your lucky the `rodata_pointers.csv` as already clean :)
+- If your here for cfv stv your lucky the `rodata_pointers.csv` as already majority clean :)
 - Now you just need to trad `extracted_strings.csv` manually or using 4_trad_and_padd.py gl hf :)
 
 ```bash
-python .\scripts\decompress_all_rtz.py .\modified\romfs\
-python .\scripts\rtz_batch_extract.py .\RTZ.json .\modified\romfs\
-python .\scripts\rtz_batch_inject.py .\output_all.csv .\modified\romfs\
-python .\scripts\recompress_all_rtz.py .\modified\romfs\
+python .\scripts\6_decompress_all_rtz.py .\modified\romfs\
+python .\scripts\7_rtz_batch_extract.py .\RTZ.json .\modified\romfs\
+python .\scripts\8_rtz_batch_inject.py .\output_all.csv .\modified\romfs\
+python .\scripts\9_recompress_all_rtz.py .\modified\romfs\
 .\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin
 .\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf
 ```
+
+## EXTRACT CTPK ( pics )
 
 ```bash
 python .\ctpk_batch_extract.py .\modified\romfs\
@@ -66,13 +80,6 @@ extensions
 mkdir ctpk_extracted
 batch-extract .\modified\romfs\ ctpk_extracted
 ```
-
-You need to use Kuriimu2 GUI to reinject :
-- Open `_decompress.ctpk` to update `import_image`
-- `python ctpk_batch_recompress.py`
-- `.\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin`
-- `.\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf`
-
 
 ## STANDARD REBUILD
 ```bash
