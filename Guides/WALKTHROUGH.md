@@ -74,21 +74,32 @@ python .\scripts\9_recompress_all_rtz.py .\modified\romfs\
 ## EXTRACT CTPK ( pics )
 
 ```bash
-python .\ctpk_batch_extract.py .\modified\romfs\
-Kuriimu2.exe
-extensions
+Use kuriimu GUI
+python .\scripts\ctpk_batch_extract.py .\modified\romfs\
 mkdir ctpk_extracted
-batch-extract .\modified\romfs\ ctpk_extracted
+Kuriimu2.exe
+Tools > Batch Extractor > select CTPK plugin > Sub Directories > Enter .\modified\romfs\ > Enter ctpk_extracted
+The tool probably crash if you give him than 1 folder at the end kill it if necessary
 ```
 
 ## STANDARD REBUILD
 ```bash
+# remplace les noms de carte du code.bin
 python .\scripts\update_csv.py .\name_table.json .\extracted_strings.csv  .\extracted_strings_updated.csv
+# remplace les noms de carte des .rtz
 python .\scripts\update_csv.py .\name_table.json .\output_all.csv  .\output_all_updated.csv
-python .\scripts\8_rtz_batch_inject.py .\output_all_updated.csv .\modified\romfs\
+# repack all .ctpk
+python .\scripts\ctpk_batch_recompress.py .\modified\romfs\
+# inject le contenu du fichier dans les .bin ( .rtz decompressé )
+python .\scripts\8_rtz_batch_inject.py .\output_all_updated_trad.csv .\modified\romfs\
+# remcompress les .rtz
 python .\scripts\9_recompress_all_rtz.py .\modified\romfs\
+# inject les modifs dans code.bin
 python .\scripts\4_inject_from_file.py
+# patch le exheader en focntion des modif de code.bin
 python scripts/5_patch_exheader.py .\modified\exheader.bin .\full_padded.bin .\full_patched.bin
+# rebuild le romfs
 .\3dstool.exe -czt romfs --romfs-dir .\modified\romfs -f romfs_patched.bin
+# rebuild le jeu
 .\makerom.exe -f cci -o rebuild_vanguard_stv.3ds -code .\full_patched.bin -exheader modified\exheader_patched.bin -romfs romfs_patched.bin -rsf .\cf_vanguard.rsf
 ```

@@ -51,3 +51,4 @@ Here some global tips :
   ```
 - if you want to use argos translate decomment it in `docker-compose.yaml` and test it with `curl -X POST http://localhost:5000/translate -H "Content-Type: application/json" -d '{"text": "現在の進行状況を"}'`
 
+- That balises for replacement＊苗字＊
