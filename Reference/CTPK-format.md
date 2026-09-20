@@ -1,4 +1,22 @@
-CTPK to trad
+# CTPK format
+
+Reference for `.ctpk` files, the textures of the `romfs` (buttons, titles, phase banners…). Some contain Japanese text and must be redrawn. How to edit them: [Edit-textures-ctpk](Edit-textures-ctpk).
+
+## Container
+
+In the `romfs` a `.ctpk` is stored compressed, exactly like an [`.rtz`](RTZ-format#container):
+
+```text
+offset 0  : uint32 LE   size of the decompressed data
+offset 4  : gzip stream (compression level 9 when rebuilt)
+```
+
+The decompressed data is a standard CTPK texture pack. `ctpk_batch_extract.py` writes it next to the original as `xxx_decompressed.ctpk`; `ctpk_batch_recompress.py` rebuilds `xxx.ctpk` from it ([Scripts](Scripts#ctpk_batch_extractpy)). The `pics/` folder of the repository keeps the image sources as `xxx_decompressed.ctpk.xcf`.
+
+## Textures to translate
+
+Textures identified as containing text, by `romfs` folder. Names are the decompressed files:
+
 ```lua
 romfs
 common
@@ -14,8 +32,6 @@ common
 ├── commu_clan_decompressed.ctpk
 ├── degree_icon_decompressed.ctpk
 ├── dif_decompressed.ctpk
-├── dif_decompressed.ctpk
-├── sub_btn_word_01_decompressed.ctpk
 ├── sub_btn_word_01_decompressed.ctpk
 └── yesno_decompressed.ctpk
 cutin
@@ -113,7 +129,6 @@ system
 ├── custom_icon2_decompressed.ctpk
 ├── custom00_decompressed.ctpk
 ├── deck_01_decompressed.ctpk
-├── fc01_decompressed.ctpk
 ├── fc01_decompressed.ctpk
 ├── fiva_gradeup_decompressed.ctpk
 ├── fiva_name00_decompressed.ctpk

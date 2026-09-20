@@ -1,6 +1,6 @@
 # Tracking
 
-Global project status, by component.
+Global project status, by component. Per-file detail for the `.rtz` scenes: [RTZ-file-status](RTZ-file-status). Back to [Home](Home).
 
 Status legend: `OK` done · `PARTIAL` works but incomplete/manual · `KO` not started / not working
 
